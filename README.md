@@ -39,8 +39,11 @@ What the agent can see:
 - The agent reads files only through Lantern's MCP server (`lantern-daemon mcp`), which serves only files inside a
   lit folder. Claude runs without its own file and shell tools and without your Claude settings. Any other tool
   permission the agent asks for is refused.
-- Hidden files and folders, symlinks, `node_modules` and formats an agent can't read yet (PDF, video, archives) are
-  skipped.
+- Hidden files and folders, symlinks, what `.gitignore` files ignore, installed dependencies like `node_modules`,
+  lockfiles, and formats an agent can't read yet (PDF, video, archives) are skipped. A lit folder's own `.gitignore`
+  files count even outside a git repository; ones above it count up to the root of its repository. A folder you light
+  is indexed even if a `.gitignore` above it ignores it as a whole, such as a home folder kept as a dotfiles
+  repository.
 - Files that look like credentials (`.pem`, `id_rsa`, password stores) or contain keys and tokens (AWS, GitHub,
   Slack, Stripe, private keys) are detected locally and never sent. Text is checked again just before it is sent.
 - Unlighting a folder forgets what the agent wrote about its files.
