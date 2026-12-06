@@ -273,7 +273,10 @@ fn preview(frame: &mut Frame, app: &mut App, area: Rect) {
         (_, None) => Line::styled("○ not indexed: this folder isn't lit", fg(DIM)),
         (None, Some(_)) => Line::from(vec![
             Span::styled("✦ in a lit folder", fg(AMBER)),
-            Span::styled(" · not something an agent can read yet", fg(DIM)),
+            Span::styled(
+                " · skipped: gitignored, generated, or not readable by an agent yet",
+                fg(DIM),
+            ),
         ]),
         (Some(info), Some(_)) => match info.state {
             State::Indexed => Line::from(vec![

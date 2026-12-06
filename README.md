@@ -39,7 +39,8 @@ What the agent can see:
 - The agent reads files only through Lantern's MCP server (`lantern-daemon mcp`), which serves only files inside a
   lit folder. Claude runs without its own file and shell tools and without your Claude settings. Any other tool
   permission the agent asks for is refused.
-- Hidden files and folders, symlinks, `node_modules` and formats an agent can't read yet (PDF, video, archives) are
+- Hidden files and folders, symlinks, what `.gitignore` files ignore (in a git repository or not), installed
+  dependencies like `node_modules`, lockfiles, and formats an agent can't read yet (PDF, video, archives) are
   skipped.
 - Files that look like credentials (`.pem`, `id_rsa`, password stores) or contain keys and tokens (AWS, GitHub,
   Slack, Stripe, private keys) are detected locally and never sent. Text is checked again just before it is sent.
